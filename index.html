@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Midnight Fudge Cake — Recipe Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card" id="recipeCard">
+
+    <!-- ===== HEADER ===== -->
+    <header class="card-header">
+
+      <div class="header-text">
+        <p class="eyebrow">Grandma's Notebook · Page 14</p>
+        <h1 class="title">Midnight Fudge Cake</h1>
+        <p class="tagline">A dense, dark chocolate layer cake that bakes up rich, fudgy, and a little bit sticky — exactly how a Tuesday-night cake should be.</p>
+
+        <div class="meta-row" aria-label="Recipe overview">
+          <div class="meta-badge">
+            <span class="meta-value" id="prepValue">20</span>
+            <span class="meta-label">min prep</span>
+          </div>
+          <div class="meta-badge">
+            <span class="meta-value" id="cookValue">35</span>
+            <span class="meta-label">min bake</span>
+          </div>
+          <div class="meta-badge">
+            <span class="meta-value">12</span>
+            <span class="meta-label">slices</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-media">
+        <span class="sparkle sparkle-1" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-2" aria-hidden="true">✦</span>
+        <span class="sparkle sparkle-3" aria-hidden="true">✦</span>
+        <div class="tape tape-left" aria-hidden="true"></div>
+        <div class="tape tape-right" aria-hidden="true"></div>
+        <img class="cake-illustration" src="assets/cake-illustration.svg" alt="Illustration of a sliced layer of dark chocolate fudge cake with a cherry on top, served on a sage-green plate with steam rising">
+
+        <!-- Oven dial / progress indicator -->
+        <div class="oven-dial" role="img" aria-label="Cooking progress dial, currently not started">
+          <svg viewBox="0 0 200 200" class="dial-svg">
+            <circle cx="100" cy="100" r="92" class="dial-face" />
+            <!-- tick marks + labels generated to match the 6 steps -->
+            <g class="dial-ticks" id="dialTicks"></g>
+            <line x1="100" y1="100" x2="100" y2="30" class="dial-needle" id="dialNeedle" />
+            <circle cx="100" cy="100" r="9" class="dial-hub" />
+          </svg>
+          <p class="dial-readout" id="dialReadout">Ready when you are</p>
+          <svg class="flame" id="ovenFlame" viewBox="0 0 24 32" aria-hidden="true">
+            <path d="M12 1 C 6 9, 4 14, 6 19 C 7 22, 9 23, 9 21 C 9 19, 10.5 18, 11 20 C 11.6 22.5, 13.5 23, 15 21 C 17.5 17.5, 17 12, 14 8 C 15 11, 13.5 12.5, 13 11 C 12.5 9, 14 6, 12 1 Z" />
+          </svg>
+        </div>
+      </div>
+
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main class="card-body">
+
+      <!-- INGREDIENTS -->
+      <section class="ingredients-panel" aria-labelledby="ingredientsHeading">
+        <div class="panel-heading">
+          <h2 id="ingredientsHeading">Ingredients</h2>
+          <button class="toggle-btn" id="toggleIngredients" aria-expanded="false" aria-controls="ingredientsList">
+            <span class="toggle-text">Show ingredients</span>
+            <span class="toggle-icon" aria-hidden="true">+</span>
+          </button>
+        </div>
+
+        <p class="hint-text">Tap an ingredient as you measure it out — it'll get a little stamp so you don't lose your place.</p>
+
+        <ul class="ingredients-list" id="ingredientsList">
+          <li><button class="ingredient-item"><span class="qty">1¾ cups</span><span class="name">all-purpose flour</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">2 cups</span><span class="name">granulated sugar</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">¾ cup</span><span class="name">unsweetened cocoa powder</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">1½ tsp</span><span class="name">baking powder</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">1½ tsp</span><span class="name">baking soda</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">1 tsp</span><span class="name">salt</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">2 large</span><span class="name">eggs</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">1 cup</span><span class="name">buttermilk</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">½ cup</span><span class="name">vegetable oil</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">2 tsp</span><span class="name">vanilla extract</span></button></li>
+          <li><button class="ingredient-item"><span class="qty">1 cup</span><span class="name">hot coffee (or hot water)</span></button></li>
+        </ul>
+      </section>
+
+      <!-- STEPS -->
+      <section class="steps-panel" aria-labelledby="stepsHeading">
+        <div class="panel-heading">
+          <h2 id="stepsHeading">Method</h2>
+          <div class="cooking-controls">
+            <button class="primary-btn" id="startCookingBtn">Start Cooking</button>
+            <button class="secondary-btn is-hidden" id="prevStepBtn">← Prev</button>
+            <button class="secondary-btn is-hidden" id="nextStepBtn">Next →</button>
+          </div>
+        </div>
+
+        <!-- progress bar -->
+        <div class="progress-track" id="progressTrack" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- timer -->
+        <div class="timer is-hidden" id="timer" aria-live="polite">
+          <span class="timer-label">Time remaining</span>
+          <span class="timer-value" id="timerValue">55:00</span>
+        </div>
+
+        <ol class="steps-list" id="stepsList">
+          <li class="step">
+            <span class="step-number">1</span>
+            <p class="step-text">Preheat the oven to 350°F (175°C). Grease and flour two 9-inch round cake pans.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">2</span>
+            <p class="step-text">In a large bowl, whisk together the flour, sugar, cocoa powder, baking powder, baking soda, and salt.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">3</span>
+            <p class="step-text">Add the eggs, buttermilk, oil, and vanilla. Beat on medium speed for about 2 minutes, until smooth.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">4</span>
+            <p class="step-text">Stir in the hot coffee until the batter is smooth. The batter will be thin — that's exactly right.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">5</span>
+            <p class="step-text">Divide the batter evenly between the pans and bake for 30–35 minutes, until a toothpick comes out clean.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">6</span>
+            <p class="step-text">Cool in the pans for 10 minutes, then turn out onto wire racks to cool completely before frosting.</p>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="card-footer">
+      <p class="footer-note">Notes: swap buttermilk for ½ cup yogurt + ½ cup milk if needed. Cake freezes well, unfrosted, for up to a month.</p>
+      <button class="print-btn" id="printBtn">
+        <span aria-hidden="true">🖨</span> Print recipe
+      </button>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
